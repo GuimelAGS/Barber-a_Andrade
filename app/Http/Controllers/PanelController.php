@@ -19,6 +19,25 @@ public function index()
     ]);
 }
 
+public function store(Request $request)
+{
+    $request->merge(['phone' => substr(preg_replace('/\D/', '', (string) $request->input('phone')), -10)]);
+
+    $data = $request->validate([
+        'name'  => ['required', 'string', 'max:100'],
+        'phone' => ['required', 'digits:10', 'unique:clients,phone'],
+    ], [
+        'name.required'  => 'Escribe el nombre del cliente.',
+        'phone.required' => 'Escribe el teléfono.',
+        'phone.digits'   => 'Ingresa un teléfono de 10 dígitos.',
+        'phone.unique'   => 'Ese teléfono ya está registrado.',
+    ]);
+
+    $client = Client::create($data);
+
+    return back()->with('ok', 'Cliente ' . $client->name . ' registrado.');
+}
+
 public function storeBarber(Request $request)
 {
     $data = $request->validate([
