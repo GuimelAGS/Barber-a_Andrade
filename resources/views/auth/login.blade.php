@@ -9,9 +9,9 @@
 </head>
 <body data-tab="{{ $errors->has('email') || $errors->has('password') ? 'admin' : 'client' }}">
 <div class="wrap">
- <section class="brand"><img src="{{ asset('img/mi-logo.png') }}" alt="Barbería Andrade"></section>
- <main class="side"><div class="box">
-  <img class="name" src="{{ asset('img/mi-nombre.png') }}" alt="Barbería Andrade">
+<section class="brand"><img src="{{ asset('img/mi-logo.jpeg') }}" alt="Barbería Andrade"></section>
+<main class="side"><div class="box">
+  <img class="name" src="{{ asset('img/mi-nombre.jpeg') }}" alt="Barbería Andrade">
   <div class="tabs" role="tablist">
    <button class="tab" role="tab" id="t-client" aria-selected="true" aria-controls="f-client">Cliente</button>
    <button class="tab" role="tab" id="t-admin" aria-selected="false" aria-controls="f-admin">Barbero</button>

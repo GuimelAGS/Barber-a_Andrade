@@ -11,7 +11,7 @@
 <body>
 <main class="tarjeta"><div class="box">
 
-  <img class="name" src="{{ asset('img/nombre.png') }}" alt="Barbería Andrade">
+  <img class="name" src="{{ asset('img/mi-nombre.jpeg') }}" alt="Barbería Andrade">
 
   <div class="card">
     <div class="hello">

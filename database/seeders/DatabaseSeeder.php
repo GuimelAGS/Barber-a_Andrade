@@ -13,9 +13,10 @@ class DatabaseSeeder extends Seeder
         $email    = env('BARBER_EMAIL', 'barbero@andrade.com');
         $password = env('BARBER_PASSWORD', app()->isProduction() ? null : 'secreto123');
 
-        // En producción solo crea al barbero si tú pones BARBER_PASSWORD
+        // En producción solo crea al barbero si tú pones BARBER_PASSWORD.
+        // updateOrCreate actualiza la contraseña si el correo ya existe.
         if ($password) {
-            User::firstOrCreate(
+            User::updateOrCreate(
                 ['email' => $email],
                 ['name' => 'Barbero Andrade', 'password' => $password]
             );

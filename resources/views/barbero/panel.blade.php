@@ -13,7 +13,7 @@
 
   {{-- ENCABEZADO --}}
   <header class="top">
-    <img class="name" src="{{ asset('img/nombre.png') }}" alt="Barbería Andrade">
+    <img class="name" src="{{ asset('img/mi-nombre.jpeg') }}" alt="Barbería Andrade">
     <form method="POST" action="{{ route('logout') }}">
       @csrf
       <button class="btn btn-sm btn-line" type="submit">Cerrar sesión</button>
