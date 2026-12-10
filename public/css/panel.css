@@ -1,0 +1,28 @@
+.page{max-width:960px;margin:0 auto;padding:20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 22px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.top .name{width:150px;margin:0}
+.top form{margin:0}
+.btn-sm{width:auto;margin:0;padding:10px 16px;font-size:.7rem;letter-spacing:.14em}
+.btn-line{background:transparent;color:var(--silver);border:1px solid var(--line)}
+.btn-line:hover{border-color:var(--gold);color:var(--gold);filter:none}
+.btn-gold{background:var(--gold);color:#000}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.stat{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--gold);padding:16px;text-align:center}
+.stat b{display:block;font:700 1.8rem Cinzel,serif;color:var(--gold)}
+.stat span{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.row{display:grid;grid-template-columns:1fr;gap:12px}
+.card + .card{margin-top:24px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--silver);text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:12px 8px;border-bottom:1px solid var(--line);font-size:.92rem;vertical-align:middle}
+.dots{color:var(--gold);letter-spacing:.12em;white-space:nowrap}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts form{margin:0}
+.link{color:var(--muted);font-size:.78rem}
+.link:hover{color:var(--gold)}
+.empty{color:var(--muted);text-align:center;padding:24px 0}
+@media(min-width:700px){
+ .row{grid-template-columns:1fr 1fr auto;align-items:end}
+ .row .btn{margin-top:0}
+}

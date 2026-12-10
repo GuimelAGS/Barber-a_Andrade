@@ -1,0 +1,15 @@
+.tarjeta{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 20px 40px}
+.tarjeta .box{max-width:440px}
+.tarjeta .name{width:200px;margin:0 auto 22px}
+.hello{text-align:center}
+.hello h1{margin-bottom:4px}
+.progress{margin:22px 0 8px;height:6px;background:var(--line)}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#a9a9a9,var(--gold))}
+.count{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:22px}
+.stamp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:8px 0 22px}
+.stamp{aspect-ratio:1;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 .85rem Cinzel,serif;color:var(--muted)}
+.stamp.on{border-color:var(--gold);background:var(--gold);color:#000}
+.reward{border:1px solid var(--gold);padding:16px;text-align:center;margin-top:6px}
+.reward b{display:block;font:700 1rem Cinzel,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.reward span{font-size:.85rem;color:var(--silver)}
+.leave{display:block;text-align:center;margin-top:18px}

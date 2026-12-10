@@ -1,0 +1,38 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      APP_NAME: "Barbería Andrade"
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_KEY: "base64:QS9InrZ69Ect8MWsnN5gJXjAwGCQ2lFLhzPfMpv9yc8="
+      APP_URL: "http://localhost:8000"
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: barberia_andrade
+      DB_USERNAME: postgres
+      DB_PASSWORD: secreto
+      BARBER_EMAIL: barbero@andrade.com
+      BARBER_PASSWORD: secreto123
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: barberia_andrade
+      POSTGRES_PASSWORD: secreto
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d barberia_andrade"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
