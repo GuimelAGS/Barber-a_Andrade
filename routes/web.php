@@ -4,12 +4,15 @@ use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login');
+
 use App\Http\Controllers\PanelController;
 Route::get('/login', [AuthController::class, 'show'])->name('login');
 
 Route::post('/cliente/login', [AuthController::class, 'clientLogin'])
     ->middleware('throttle:10,1')
     ->name('cliente.login');
+
+Route::post('/panel/barberos', [PanelController::class, 'storeBarber'])->name('barberos.store');
 
 Route::post('/barbero/login', [AuthController::class, 'barberLogin'])
     ->middleware('throttle:10,1')

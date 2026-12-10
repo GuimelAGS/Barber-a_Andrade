@@ -56,6 +56,50 @@
     </form>
   </section>
 
+
+  {{-- BARBEROS --}}
+  <section class="card">
+    <h1>Barberos</h1>
+    <p class="sub">Quienes pueden entrar a este panel.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Nombre</th><th>Correo</th></tr>
+        </thead>
+        <tbody>
+        @foreach ($barbers as $barber)
+          <tr>
+            <td>{{ $barber->name }}</td>
+            <td>{{ $barber->email }}</td>
+          </tr>
+        @endforeach
+        </tbody>
+      </table>
+    </div>
+
+    <form method="POST" action="{{ route('barberos.store') }}" novalidate style="margin-top:24px">
+      @csrf
+      <div class="row">
+        <div>
+          <label for="barber_name">Nombre</label>
+          <input id="barber_name" name="barber_name" type="text" placeholder="Pedro Andrade" value="{{ old('barber_name') }}">
+        </div>
+        <div>
+          <label for="barber_email">Correo</label>
+          <input id="barber_email" name="barber_email" type="email" placeholder="pedro@andrade.com" value="{{ old('barber_email') }}">
+        </div>
+        <div>
+          <label for="barber_password">Contraseña</label>
+          <input id="barber_password" name="barber_password" type="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password">
+        </div>
+      </div>
+      <button class="btn" type="submit">Agregar barbero</button>
+      <p class="msg" role="alert">{{ $errors->first('barber_name') ?: ($errors->first('barber_email') ?: $errors->first('barber_password')) }}</p>
+    </form>
+  </section>
+
+
   {{-- LISTA DE CLIENTES --}}
   <section class="card">
     <h1>Clientes</h1>
