@@ -53,7 +53,11 @@
     @endif
   </div>
 
+@auth
+  <a class="link leave" href="{{ route('panel') }}">← Regresar al panel</a>
+@else
   <a class="link leave" href="{{ route('login') }}">Salir</a>
+@endauth
 
 </div></main>
 </body>

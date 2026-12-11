@@ -141,7 +141,7 @@
                     </form>
                   @endif
 
-                  <a class="link" href="{{ route('cliente.tarjeta', $client->token) }}" target="_blank">Ver tarjeta</a>
+                  <a class="link" href="{{ route('cliente.tarjeta', $client->token) }}">Ver tarjeta</a>
                 </div>
               </td>
             </tr>
